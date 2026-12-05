@@ -1,62 +1,105 @@
-# Projeto: Lista de Pessoas na Lista Suja de Trabalho Análogo à Escravidão
+# ⛓️ EscravizadorAQUI
 
-Este projeto visa criar um **site informativo** para mostrar a lista de pessoas e empresas que estão na **lista suja de trabalho análogo à escravidão**, conforme os dados fornecidos pelo **Ministério do Trabalho e Emprego (MTE)**. O objetivo é sensibilizar e informar sobre essa grave questão social, ajudando a promover a conscientização e a combater práticas de exploração de trabalho.
+> Consulta pública à **Lista Suja do Trabalho Análogo à Escravidão** — dados abertos do Ministério do Trabalho e Emprego.
+
+---
+
+## Sobre o projeto
+
+O **EscravizadorAQUI** é um site estático que lê os arquivos XLSX oficiais do [Cadastro de Empregadores](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/combate-ao-trabalho-escravo-e-analogo-ao-de-escravo) (MTE) diretamente no navegador, sem backend, e os apresenta como uma lista filtrável com histórico de reincidência.
+
+Todos os dados são públicos, divulgados pelo Governo Federal com base na **Lei de Acesso à Informação — Lei nº 12.527/2011**. Este site não produz, altera ou monetiza os dados — apenas os torna mais acessíveis à população.
+
+---
 
 ## Funcionalidades
 
-- **Exibição de Lista**:
-  - Visualização de dados relacionados a pessoas e empresas envolvidas com trabalho análogo à escravidão.
-  - A lista incluirá nomes e detalhes de indivíduos que fazem parte dessa lista.
-  
-- **Dashboard**:
-  - Menu de navegação para acessar diferentes páginas, como a página de "Conscientização" e "Criador".
-  - Seção sobre o autor do projeto, com links para suas redes sociais.
+- **Dashboard interativo** com busca por nome, CPF/CNPJ, município e UF
+- **Filtro por ano** de publicação da lista (2024, 2026...)
+- **Histórico de reincidência** — cruzamento automático entre os anos disponíveis
+- **Status por registro:**
+  - 🔴 **Na Lista** — consta na lista mais recente
+  - 🟡 **Reincidente** — aparece em múltiplas listas (incluindo a atual)
+  - 🟢 **Saiu da Lista Atual** — constava em edições anteriores mas não na mais recente
+- **Colunas ordenáveis** por empregador, UF, município, trabalhadores, ano fiscal, status
+- **Paginação** de 50 registros por página
+- **Responsivo** — funciona em mobile, tablet e desktop
 
-- **Página de Conscientização**:
-  - Informações sobre os impactos e a importância de erradicar o trabalho análogo à escravidão.
-  - Links e textos educativos para aumentar a conscientização sobre o tema.
+---
 
-- **Tela de Cadastro/Login**:
-  - Acesso restrito para gerenciar as informações da lista (a ser definida em etapas posteriores).
+## Screenshots
 
-## Tecnologias Utilizadas
+### Dashboard — visão geral (Saiu da Lista Atual)
+![Dashboard com registros que saíram da lista atual](img/1.png)
 
-- **HTML5**: Estrutura e conteúdo da página.
-- **CSS3**: Estilização e design responsivo.
-- **JavaScript**: Funcionalidades de interação, como mostrar/ocultar senha.
-- **API ou Banco de Dados (futuro)**: Integração para exibir a lista de pessoas e empresas.
+### Reincidentes com histórico
+![Tabela filtrada mostrando reincidentes com histórico em múltiplos anos](img/2.png)
 
-## Como Usar
+### Na Lista — lista vigente
+![Tabela mostrando registros ativos na lista mais recente](img/3.png)
 
-1. **Clone o repositório:**
-git clone https://github.com/RithonBR/EscravizadorAqui
+---
 
+## Como rodar localmente
 
-2. **Instale as dependências (se necessário)**:
-- O projeto não depende de bibliotecas externas no momento, apenas HTML, CSS e JavaScript.
+O site usa `fetch()` para ler os arquivos XLSX, portanto **não funciona via `file://`** — precisa de um servidor HTTP local.
 
-3. **Abra o arquivo `index.html` ou qualquer página diretamente no seu navegador.**
+**VS Code (recomendado):**
+```
+Instale a extensão Live Server → botão "Go Live" na barra inferior
+```
 
-4. **Navegue pelas páginas:**
-- Acesse o Dashboard e visualize a lista de pessoas e empresas.
-- Veja a página de Conscientização para entender mais sobre o tema.
+**Python:**
+```bash
+python -m http.server 8000
+# acesse http://localhost:8000
+```
 
-## Como Contribuir
+---
 
-1. Faça um **fork** deste repositório.
-2. Crie uma nova branch para sua feature (`git checkout -b nova-feature`).
-3. Faça commit das suas alterações (`git commit -am 'Adiciona nova feature'`).
-4. Envie para o repositório original (`git push origin nova-feature`).
-5. Abra uma **pull request**.
+## Estrutura do projeto
 
-## Imagens
+```
+EscravizadorAqui/
+├── index.html              # Dashboard principal
+├── conscientizacao.html    # Página de conscientização
+├── css/
+│   ├── global.css          # Navbar, layout base, responsivo
+│   ├── dashboard.css       # Tabela, filtros, paginação, status
+│   └── conscientizacao.css # Cards da página informativa
+├── js/
+│   └── dashboard.js        # Leitura XLSX, filtros, ordenação, status
+├── data/
+│   ├── 2024/lista_suja_2024.xlsx
+│   └── 2026/lista_suja_2026.xlsx
+├── fonts/
+│   ├── Inter_18pt-Bold.ttf
+│   └── Inter_18pt-Regular.ttf
+└── img/
+    └── algemas.svg
+```
 
-- **Tela de Login:**
-![Tela de Login](assets/imgs/login-screen.png)
+---
 
-- **Tela de Cadastro:**
-![Tela de Cadastro](assets/imgs/cadastro-screen.png)
+## Adicionando uma nova lista
 
-## Licença
+1. Coloque o arquivo XLSX em `data/<ano>/lista_suja_<ano>.xlsx`
+2. Abra `js/dashboard.js` e adicione uma linha em `ANOS_CONFIG`:
 
-Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+```js
+const ANOS_CONFIG = [
+  { ano: 2024, label: '2024', arquivo: 'data/2024/lista_suja_2024.xlsx' },
+  { ano: 2026, label: '2026', arquivo: 'data/2026/lista_suja_2026.xlsx' },
+  { ano: 2027, label: '2027', arquivo: 'data/2027/lista_suja_2027.xlsx' }, // novo
+];
+```
+
+O cruzamento de anos, histórico e status são recalculados automaticamente.
+
+---
+
+## Aviso legal
+
+As informações exibidas são provenientes do **Cadastro de Empregadores** do Ministério do Trabalho e Emprego (MTE), divulgadas como dados abertos pelo Governo Federal. Este site não possui fins comerciais e não possui relação com o governo federal.
+
+Fonte oficial: [gov.br/trabalho-e-emprego](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/combate-ao-trabalho-escravo-e-analogo-ao-de-escravo)

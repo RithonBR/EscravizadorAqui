@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EscravizadorAQUI — Lista Suja de Trabalho Análogo à Escravidão</title>
+  <meta name="description" content="Consulta pública à Lista Suja do Ministério do Trabalho e Emprego — pessoas e empresas flagradas em condições análogas à escravidão.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <img src="img/algemas.svg" alt="">
+      <span>EscravizadorAQUI</span>
+    </div>
+    <ul class="navbar-links">
+      <li><a href="index.html" class="active">Dashboard</a></li>
+      <li><a href="conscientizacao.html">Conscientize-se</a></li>
+    </ul>
+  </nav>
+
+  <div class="disclaimer-banner">
+    <strong>⚖️ Dados Públicos:</strong>
+    As informações exibidas provêm do <strong>Cadastro de Empregadores</strong> do Ministério do Trabalho e Emprego (MTE),
+    divulgadas como dados abertos pelo Governo Federal com base na
+    <strong>Lei de Acesso à Informação (Lei nº 12.527/2011)</strong>.
+    Este site não produz nem altera os dados — apenas os apresenta de forma acessível.
+    <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/combate-ao-trabalho-escravo-e-analogo-ao-de-escravo" target="_blank" rel="noopener noreferrer">Fonte oficial →</a>
+  </div>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>Lista Suja — Trabalho Análogo à Escravidão</h1>
+      <p>Pessoas físicas e empresas flagradas em condições análogas à escravidão, conforme o Cadastro de Empregadores do MTE. Histórico disponível por ano de publicação da lista.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-number" id="totalCount">—</span>
+        <span class="stat-label">Registros exibidos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="reincidenteCount">—</span>
+        <span class="stat-label">Reincidentes c/ Histórico</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="conformidadeCount">—</span>
+        <span class="stat-label">Saíram da Lista Atual</span>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar por nome, CPF/CNPJ, município, UF..."
+          autocomplete="off"
+        >
+      </div>
+      <div class="year-filters">
+        <span>Filtrar por lista:</span>
+        <div id="yearChips"></div>
+      </div>
+    </div>
+
+    <p class="data-note" id="dataNota">Carregando dados...</p>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <div id="loadingState" class="loading-state">
+        <div class="spinner"></div>
+        <p>Carregando dados das listas...</p>
+      </div>
+      <div id="errorState" class="error-state" style="display:none"></div>
+      <div class="table-scroll">
+      <table id="mainTable" class="data-table" style="display:none">
+        <thead>
+          <tr>
+            <th data-sort="empregador">Empregador <i class="sort-icon">↕</i></th>
+            <th class="col-hide-mobile">CPF / CNPJ</th>
+            <th data-sort="uf">UF <i class="sort-icon">↕</i></th>
+            <th data-sort="municipio" class="col-hide-sm">Município <i class="sort-icon">↕</i></th>
+            <th data-sort="trabalhadores" class="col-num col-hide-mobile">Trabalhadores <i class="sort-icon">↕</i></th>
+            <th data-sort="anoFiscal" class="col-num col-hide-mobile">Ano Fiscal <i class="sort-icon">↕</i></th>
+            <th data-sort="_ano" class="col-num">Entrou na Lista <i class="sort-icon">↕</i></th>
+            <th data-sort="historico" class="col-hide-tablet">Histórico</th>
+            <th data-sort="status">Status <i class="sort-icon">↕</i></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      </div><!-- .table-scroll -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination" style="display:none"></div>
+
+  </main>
+
+  <footer class="footer">
+    <p>
+      Dados obtidos do
+      <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/combate-ao-trabalho-escravo-e-analogo-ao-de-escravo" target="_blank" rel="noopener noreferrer">
+        Ministério do Trabalho e Emprego
+      </a>
+      — uso de dados públicos conforme a Lei nº 12.527/2011 (Lei de Acesso à Informação).
+      Este site não tem fins comerciais e não possui relação com o governo federal.
+    </p>
+  </footer>
+
+  <!-- SheetJS para leitura dos arquivos XLSX -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>

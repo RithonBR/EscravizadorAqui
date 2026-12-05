@@ -1,0 +1,76 @@
+/* ============================================================
+   CONSCIENTIZAÇÃO — estilos específicos
+   ============================================================ */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.75rem;
+  box-shadow: var(--sombra);
+}
+
+.card h2 {
+  font-family: fontbold, system-ui, sans-serif;
+  font-size: 1.1rem;
+  color: var(--cor-nav);
+  margin-bottom: .9rem;
+  padding-bottom: .6rem;
+  border-bottom: 2px solid var(--cor-acento);
+}
+
+.card p {
+  color: var(--cor-texto);
+  font-size: .9375rem;
+  line-height: 1.65;
+  margin-bottom: .75rem;
+}
+
+.card ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+
+.card ul li {
+  color: var(--cor-texto);
+  font-size: .9375rem;
+  line-height: 1.55;
+  list-style: disc;
+}
+
+.btn-cta {
+  display: inline-block;
+  margin-top: .75rem;
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: .6rem 1.25rem;
+  border-radius: 6px;
+  font-size: .9rem;
+  transition: background .15s;
+}
+
+.btn-cta:hover { background: var(--cor-nav); }
+
+.source-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.source-list li { font-size: .9375rem; line-height: 1.55; }
+.source-list strong { font-family: fontbold, system-ui, sans-serif; }
+.source-list a { color: var(--cor-primaria); text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .content-grid { grid-template-columns: 1fr; }
+}

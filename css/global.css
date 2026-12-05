@@ -1,0 +1,210 @@
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, div, span, h1, h2, h3, h4, p, a, ul, li,
+table, thead, tbody, tr, th, td, form, input, button {
+  margin: 0; padding: 0; border: 0; font-size: 100%; font: inherit;
+}
+
+ul { list-style: none; }
+a  { text-decoration: none; }
+
+/* ============================================================
+   FONTES
+   ============================================================ */
+@font-face {
+  font-family: fontbold;
+  src: url(../fonts/Inter_18pt-Bold.ttf);
+  font-display: swap;
+}
+@font-face {
+  font-family: fontregular;
+  src: url(../fonts/Inter_18pt-Regular.ttf);
+  font-display: swap;
+}
+
+/* ============================================================
+   VARIÁVEIS
+   ============================================================ */
+:root {
+  --cor-nav:        #00273B;
+  --cor-primaria:   #005A86;
+  --cor-acento:     #B0D3E4;
+  --cor-fundo:      #EEF4F8;
+  --cor-superficie: #FFFFFF;
+  --cor-borda:      #D5E5EF;
+  --cor-texto:      #1D2115;
+  --cor-muted:      #5A6672;
+
+  --status-lista-bg:        #FEE2E2;
+  --status-lista-cor:       #991B1B;
+  --status-reincidente-bg:  #FEF3C7;
+  --status-reincidente-cor: #92400E;
+  --status-conform-bg:      #DCFCE7;
+  --status-conform-cor:     #166534;
+
+  --raio:   8px;
+  --sombra: 0 1px 3px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.06);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+body {
+  font-family: fontregular, system-ui, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  background: var(--cor-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--cor-acento);
+  font-family: fontbold, system-ui, sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: .5px;
+}
+
+.navbar-brand img {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  flex-shrink: 0;
+}
+
+.navbar-links {
+  display: flex;
+  gap: .25rem;
+}
+
+.navbar-links a {
+  color: rgba(176,211,228,.75);
+  font-size: .875rem;
+  padding: .5rem .9rem;
+  border-radius: 6px;
+  transition: background .15s, color .15s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+}
+
+/* ============================================================
+   DISCLAIMER BANNER
+   ============================================================ */
+.disclaimer-banner {
+  background: #FFF7ED;
+  border-bottom: 1px solid #FED7AA;
+  padding: .6rem 2rem;
+  font-size: .8125rem;
+  color: #7C3A00;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.disclaimer-banner strong { font-family: fontbold, system-ui, sans-serif; }
+.disclaimer-banner a { color: #7C3A00; text-decoration: underline; }
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-family: fontbold, system-ui, sans-serif;
+  font-size: 1.75rem;
+  color: var(--cor-nav);
+  margin-bottom: .4rem;
+}
+
+.page-header p {
+  color: var(--cor-muted);
+  font-size: .9375rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--cor-nav);
+  color: rgba(176,211,228,.65);
+  text-align: center;
+  padding: 1.25rem 2rem;
+  font-size: .8125rem;
+  margin-top: 3rem;
+}
+
+.footer a {
+  color: var(--cor-acento);
+  text-decoration: underline;
+}
+
+/* ============================================================
+   RESPONSIVE GLOBAL
+   ============================================================ */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1rem;
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+  }
+
+  .navbar-brand { font-size: .95rem; }
+  .navbar-brand img { width: 24px; height: 24px; }
+
+  .navbar-links { gap: .15rem; }
+  .navbar-links a { font-size: .8rem; padding: .4rem .65rem; }
+
+  .disclaimer-banner { font-size: .75rem; padding: .5rem 1rem; }
+
+  .container { padding: 1rem; }
+  .page-header { margin-bottom: 1.25rem; }
+  .page-header h1 { font-size: 1.2rem; }
+  .page-header p { font-size: .875rem; }
+
+  .footer { font-size: .75rem; padding: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand span { font-size: .875rem; }
+  .navbar-links a { padding: .35rem .5rem; font-size: .75rem; }
+}
